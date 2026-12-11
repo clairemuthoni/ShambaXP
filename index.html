@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShambaXP</title>
+<meta name="description" content="ShambaXP, a farm game. Coming soon.">
+<meta name="theme-color" content="#ff9db8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b1020'/%3E%3Cpath d='M16 27V14M16 18C8 18 6 12 6 8c7 0 10 4 10 10ZM16 15c0-6 4-9 10-9 0 6-3 9-10 9Z' fill='%2357b85a' stroke='%2357b85a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gabarito:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<a class="skip" href="#about">Skip to the explanation</a>
+
+<!-- POINTS: stays on screen -->
+<aside class="hud" aria-label="Your points">
+  <svg class="hud-plant" viewBox="0 0 40 44" aria-hidden="true" data-level="0">
+    <ellipse cx="20" cy="40" rx="15" ry="4" fill="#a8321c"/>
+    <ellipse class="p0" cx="20" cy="35" rx="5" ry="4" fill="#ffc933"/>
+    <g class="p1"><path d="M20 38V22" stroke="#57b85a" stroke-width="3"/><path d="M20 28C12 28 9 23 9 19c7 0 11 3 11 9ZM20 25c0-6 4-9 11-9 0 6-4 9-11 9Z" fill="#57b85a"/></g>
+    <g class="p2"><path d="M20 24V10" stroke="#57b85a" stroke-width="3"/><path d="M20 17C13 17 10 12 10 8c7 0 10 4 10 9ZM20 14c0-6 4-9 10-9 0 6-3 9-10 9Z" fill="#8ad06a"/></g>
+    <path class="p3" d="M20 1c5 3 5 13 0 18-5-5-5-15 0-18Z" fill="#ffc933"/>
+  </svg>
+  <div class="hud-text">
+    <p><b>Points</b></p>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+  <output id="xp">0</output>
+  <button id="motion" type="button" aria-pressed="false" aria-label="Pause animation">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M5 3h4v14H5zM11 3h4v14h-4z"/><path class="play" d="M5 2l12 8-12 8z"/></svg>
+  </button>
+</aside>
+
+<main>
+  <!-- ============ GAME SECTION ============ -->
+  <section class="scene" id="top" aria-label="Game">
+    <div class="stars" aria-hidden="true"></div>
+    <button class="sun" id="sun" type="button" aria-label="Switch between day and night"></button>
+    <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <svg class="land" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <clipPath id="c1"><path d="M-80 600C160 430 420 470 640 560S1180 640 1700 470V900H-80Z"/></clipPath>
+        <clipPath id="c2"><path d="M-80 690C240 590 520 720 820 660S1380 520 1700 620V900H-80Z"/></clipPath>
+        <symbol id="maize" viewBox="0 0 120 240" overflow="visible">
+          <path d="M60 240V40" stroke="var(--stalk)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M60 190C30 120 8 130-6 176 14 154 36 164 60 210ZM60 170C92 100 116 112 128 160 108 138 84 146 60 190ZM60 130C36 66 14 74 2 112 20 96 40 104 60 150ZM60 112C84 50 108 58 118 96 100 82 80 88 60 132Z" fill="var(--leaf)"/>
+          <path d="M60 44V4M60 34 44 10M60 34 76 10" stroke="#ffc933" stroke-width="6" stroke-linecap="round"/>
+          <path d="M66 150c18-30 28-32 30-30 2 4 0 22-22 46Z" fill="#ffc933"/>
+        </symbol>
+      </defs>
+      <g data-depth="6"><g transform="translate(0 95)">
+        <path d="M-80 640 300 440 420 500 600 340 660 372 720 296 780 330 830 300 900 400 980 440 1120 560 1700 700V1000H-80Z" fill="var(--mount)"/>
+        <path d="M600 340 660 372 720 296 780 330 830 300 866 352 822 346 792 384 744 346 700 398 662 392 628 420 570 366Z" fill="var(--snow)"/></g>
+      </g>
+      <g data-depth="12"><path d="M-80 600C160 430 420 470 640 560S1180 640 1700 470V1000H-80Z" fill="var(--hill1)"/><g id="t1" clip-path="url(#c1)"></g></g>
+      <g data-depth="20">
+        <path d="M-80 690C240 590 520 720 820 660S1380 520 1700 620V1000H-80Z" fill="var(--hill2)"/><g id="t2" clip-path="url(#c2)"></g>
+        <g><path d="M1130 600h112v-62h-112z" fill="var(--wall)"/><path d="M1114 542 1148 498h76l34 44Z" fill="var(--roof)"/><path d="M1174 600v-40h26v40z" fill="#3b1020"/><path d="M1142 556h20v18h-20z" fill="var(--window)"/></g>
+      </g>
+      <g data-depth="30"><path d="M-80 750C300 716 600 742 900 728S1400 712 1700 742V1000H-80Z" fill="var(--field)"/><g id="rows"></g></g>
+      <g data-depth="44" id="front"></g>
+    </svg>
+
+    <h1 class="word" aria-label="ShambaXP"><span aria-hidden="true">Shamba</span><span aria-hidden="true">XP</span></h1>
+
+    <button class="sign" id="start" type="button">Start</button>
+    <button class="hen" id="hen" type="button" aria-label="Greet the hen">
+      <svg viewBox="0 0 120 110" aria-hidden="true">
+        <g stroke="#e8871e" stroke-width="5" stroke-linecap="round" fill="none"><path class="leg a" d="M54 80v22h10"/><path class="leg b" d="M68 80v22h10"/></g>
+        <path d="M8 26C26 24 34 40 52 42c14 2 18-6 20-18 2-14 24-16 28 0 3 12-2 22-4 34-4 22-20 30-38 30C28 88 12 62 8 26Z" fill="#fff3d6"/>
+        <path d="M34 54c14-8 30-2 36 8-10 14-30 12-36-8Z" fill="#f2c27b"/>
+        <path d="M76 14c-2-10 6-12 8-6 2-8 10-6 9 1 7-3 9 4 4 9Z" fill="#e5341f"/><path d="M99 24l14 5-14 6Z" fill="#e8871e"/><path d="M95 36c6 2 6 12 0 13-5-2-4-10 0-13Z" fill="#e5341f"/>
+        <circle cx="90" cy="24" r="3.5" fill="#3b1020"/>
+      </svg>
+    </button>
+
+    <!-- THE GAME. js/game.js fills this in when Start is pressed. -->
+    <div id="game" hidden></div>
+  </section>
+
+  <!-- ============ KEYWORDS ============
+       One crop per keyword. Change the words here; add or remove <li> freely.
+       Crops to choose from: carrot, beetroot, cassava, sweet potato, groundnut. -->
+  <section class="stats" id="stats" aria-label="Keywords">
+    <svg class="turf" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V94C1120 104 1060 78 980 90S840 102 760 88 600 80 520 92 360 100 280 88 100 82 0 94Z"/></svg>
+    <button class="arrow prev" type="button" aria-label="Previous keyword"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+    <ul class="track" id="track" tabindex="0" aria-label="Keywords, scroll sideways">
+      <li data-crop="carrot"><p class="keyword">Data-Driven</p><p class="label">Uses real climate data</p></li>
+      <li data-crop="beetroot"><p class="keyword">Satellite images</p><p class="label">Real views from NASA</p></li>
+      <li data-crop="cassava"><p class="keyword">Educational</p><p class="label">See what affects your crops</p></li>
+      <li data-crop="sweet potato"><p class="keyword">Interactive</p><p class="label">You run the farm</p></li>
+      <li data-crop="groundnut"><p class="keyword">Sustainable</p><p class="label">Farming that lasts</p></li>
+    </ul>
+    <button class="arrow next" type="button" aria-label="Next keyword"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+  </section>
+
+  <!-- ============ EXPLANATION ============
+       Words light up on scroll. Wrap key phrases in <mark> for the marker sweep. -->
+  <section class="about" id="about">
+    <div class="strata" aria-hidden="true"></div>
+    <div class="about-grid">
+      <div>
+        <h2>Explanation of the game</h2>
+        <!-- Approved wording: do not reword. Only the <mark> highlights may move. -->
+        <div class="read" id="read">
+          <p>The agriculture community faces the challenges of <mark>integrating technology and data</mark> to enhance <mark>sustainable farming practices</mark>.</p>
+          <p>Simulating key farming activities like fertilizing, irrigating and livestock management using <mark>real-world NASA Satellite imagery and climate data</mark> can enable better understanding of the impacts of these variables on <mark>crop production</mark>.</p>
+        </div>
+        <svg class="worm" id="worm" aria-hidden="true"><path class="tunnel"/><path class="body"/><path class="band"/><circle class="eye" r="3"/></svg>
+      </div>
+      <svg class="root" id="root" viewBox="0 0 300 1000" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="#f2c27b" stroke-linecap="round">
+          <path stroke-width="5" d="M160 120C90 160 60 210 20 230M150 200C210 230 240 290 286 300M156 330C110 370 90 440 30 450M170 420C230 440 240 510 280 540M142 560C80 590 70 650 24 670M140 640C200 670 220 730 270 740M158 780C110 800 100 850 60 870"/>
+        </g>
+        <path fill="#f2c27b" d="M128 0H182C176 120 136 190 160 300S190 440 152 560 150 700 162 800 150 920 154 1000C140 920 148 880 146 800S124 680 134 560 158 420 138 300 118 130 128 0Z"/>
+      </svg>
+    </div>
+  </section>
+</main>
+
+<!-- ============ CONTACT, LINKS, COPYRIGHT ============ -->
+<footer class="water" id="contact">
+  <div class="wave" aria-hidden="true"><svg viewBox="0 0 2400 60" preserveAspectRatio="none"><path d="M0 30C100 0 200 0 300 30S500 60 600 30 800 0 900 30 1100 60 1200 30 1400 0 1500 30 1700 60 1800 30 2000 0 2100 30 2300 60 2400 30V60H0Z"/></svg></div>
+  <div class="bubbles" aria-hidden="true"></div>
+  <!-- Hidden until the real contact details and links are ready: remove the word hidden to show it -->
+  <div class="water-grid" hidden>
+    <section>
+      <h2>Get in touch</h2>
+      <!-- When ready: <dd><a href="tel:+254...">...</a></dd> and <a href="mailto:..."> -->
+      <dl>
+        <div><dt>Phone</dt><dd>Phone number</dd></div>
+        <div><dt>Email</dt><dd>Email address</dd></div>
+        <div><dt>Location</dt><dd>Town, country</dd></div>
+      </dl>
+    </section>
+    <nav aria-label="Other links">
+      <h2>Other links</h2>
+      <!-- Add href="..." to each link when we have the addresses -->
+      <ul><li><a>Link 1</a></li><li><a>Link 2</a></li><li><a>Link 3</a></li></ul>
+    </nav>
+  </div>
+  <p class="copy">© <span id="year">2026</span> ShambaXP</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/game-art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
